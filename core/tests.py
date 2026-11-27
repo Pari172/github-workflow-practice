@@ -1,3 +1,7 @@
-from django.test import TestCase
+from django.test import SimpleTestCase
 
-# Create your tests here.
+
+class AdminPageTests(SimpleTestCase):
+    def test_admin_login_page_loads(self):
+        response = self.client.get("/admin/login/")
+        self.assertEqual(response.status_code, 200)
